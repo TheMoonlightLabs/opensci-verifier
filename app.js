@@ -51,7 +51,8 @@
     const authors = (w.authorships || []).slice(0, 4).map((a) => a.author?.display_name).filter(Boolean).join(", ");
     const doi = w.doi ? w.doi.replace("https://doi.org/", "") : null;
     const isRetracted = Boolean(w.is_retracted);
-    const oaUrl = w.open_access?.oa_url || w.primary_location?.pdf_url || null;
+    const rawOaUrl = w.open_access?.oa_url || w.primary_location?.pdf_url || null;
+    const oaUrl = sanitizeHttpUrl(rawOaUrl);
     const cites = w.cited_by_count ?? 0;
 
     const bibtex = buildBibtex(w, doi, year, venue);
@@ -68,7 +69,7 @@
       </div>
       <div class="meta">
         ${authors ? `<strong>${escapeHtml(authors)}</strong> &middot; ` : ""}
-        ${escapeHtml(venue)} (${year}) &middot; Citations: <strong>${cites.toLocaleString()}</strong>
+        ${escapeHtml(venue)} (${escapeHtml(year)}) &middot; Citations: <strong>${cites.toLocaleString()}</strong>
         ${doi ? ` &middot; DOI: <code>${escapeHtml(doi)}</code>` : ""}
       </div>
       <div class="actions">
@@ -91,6 +92,16 @@
     const key = `${firstAuthor}${year}`;
     const authors = (w.authorships || []).map((a) => a.author?.display_name).filter(Boolean).join(" and ");
     return `@article{${key},\n  title={${w.title || ""}},\n  author={${authors}},\n  journal={${venue}},\n  year={${year}}${doi ? `,\n  doi={${doi}}` : ""}\n}`;
+  }
+
+  function sanitizeHttpUrl(raw) {
+    if (!raw) return null;
+    try {
+      const u = new URL(String(raw));
+      return (u.protocol === "https:" || u.protocol === "http:") ? u.href : null;
+    } catch {
+      return null;
+    }
   }
 
   function escapeHtml(str) {
