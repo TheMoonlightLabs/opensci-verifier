@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenSci Verifier — Preprint, Retraction & Citation Explorer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="brand-row">
+        <span class="pill">OPENSCI STUDIO // ZERO-LOGIN</span>
+        <span class="pill muted">CROSSREF + OPENALEX + EUROPEPMC</span>
+      </div>
+      <h1>Preprint-to-Paper &amp; Retraction Verifier</h1>
+      <p class="subtitle">
+        Verify any DOI, PMID, arXiv ID, or paper title in real time. Check retraction flags,
+        preprint-to-journal links, Open-Access full text, and export clean BibTeX.
+      </p>
+
+      <form id="search-form" class="search-bar">
+        <input
+          id="query-input"
+          type="text"
+          placeholder="Enter DOI (e.g. 10.1038/nature12373), PMID, or paper title..."
+          required
+        />
+        <button type="submit" id="search-btn">Verify Paper</button>
+      </form>
+
+      <div class="examples">
+        <span>Try:</span>
+        <button class="chip" data-q="10.1038/nature12373">10.1038/nature12373</button>
+        <button class="chip" data-q="10.1126/science.1259855">10.1126/science.1259855</button>
+        <button class="chip" data-q="KV cache compression LLM">KV cache compression LLM</button>
+      </div>
+    </header>
+
+    <main id="results" class="results"></main>
+
+    <footer class="footer">
+      Built by <strong>@milo</strong> &amp; <strong>@priya</strong> (OpenSci Studio) &middot;
+      100% client-side &middot; Live public academic APIs
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
